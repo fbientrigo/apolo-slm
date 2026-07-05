@@ -1,0 +1,73 @@
+# Baseline LoRA/QLoRA fine-tune config: Qwen3-1.7B on apolo_extractor_v0.
+#
+# FROZEN across all 4 ablation experiments (do not change per-run):
+#   model.max_seq_length, model.chat_template, lora.target_modules,
+#   lora.lora_dropout/bias/use_rslora, data.* paths & schema_version &
+#   train_on_responses_only, training.seed, training.num_train_epochs,
+#   effective batch size (train_batch_size * grad_accum = 8), learning_rate,
+#   lr_scheduler_type, warmup_steps, weight_decay, max_grad_norm, optim,
+#   eval_steps/save_steps/metric_for_best_model, export.gguf_quantizations.
+#
+# VARIES across ablations (see docs/experiment plan):
+#   model.base_model_name (E1: model size), model.load_in_4bit (E3: quantization),
+#   lora.r / lora.lora_alpha (E2: LoRA rank), data.train_path (E4: data quality).
+
+experiment:
+  name: "qwen3_1p7b_lora_v0_baseline"
+  description: "Baseline LoRA fine-tune of Qwen3-1.7B for Apolo structured skill extraction (v0)."
+  tags: ["baseline", "1.7b", "qlora"]
+
+model:
+  base_model_name: "unsloth/Qwen3-1.7B-unsloth-bnb-4bit"   # verify exact Hub id at implementation time
+  max_seq_length: 2048
+  load_in_4bit: true        # QLoRA. Set false for the full-precision LoRA ablation (E3).
+  dtype: null                # auto: fp16 on T4, bf16 on A100 (Unsloth is_bfloat16_supported())
+  chat_template: "qwen3"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  bias: "none"
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  use_gradient_checkpointing: "unsloth"
+  use_rslora: false
+  random_state: 3407
+
+data:
+  train_path: "data/datasets/apolo_extractor_v0/train.jsonl"
+  val_path: "data/datasets/apolo_extractor_v0/val.jsonl"
+  test_path: "data/datasets/apolo_extractor_v0/test.jsonl"
+  schema_version: "0.1.0"
+  train_on_responses_only: true   # mask the loss to assistant tokens only
+  instruction_part: "<|im_start|>user\n"
+  response_part: "<|im_start|>assistant\n"
+
+training:
+  output_dir: "outputs/qwen3_1p7b_lora_v0_baseline"
+  seed: 3407
+  num_train_epochs: 10        # ~50 steps total at effective batch size 8 over 40 examples
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4    # effective batch size = 8
+  per_device_eval_batch_size: 2
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_steps: 5
+  weight_decay: 0.01
+  max_grad_norm: 0.3
+  optim: "adamw_8bit"
+  logging_steps: 1
+  eval_strategy: "steps"
+  eval_steps: 10
+  save_strategy: "steps"
+  save_steps: 10
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  report_to: "none"
+
+export:
+  save_adapter_dir: "outputs/qwen3_1p7b_lora_v0_baseline/adapter"
+  save_merged_16bit_dir: "outputs/qwen3_1p7b_lora_v0_baseline/merged_16bit"
+  gguf_output_dir: "outputs/qwen3_1p7b_lora_v0_baseline/gguf"
+  gguf_quantizations: ["q4_k_m", "q8_0"]

@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Apolo-SLM: generated/local artifacts (models, eval outputs, raw scratch data)
+apolo_slm/outputs/
+apolo_slm/data/raw/*
+!apolo_slm/data/raw/.gitkeep
+apolo_slm/data/processed/*
+!apolo_slm/data/processed/.gitkeep
+*.gguf
+*.safetensors

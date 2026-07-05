@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "DocumentType": {
+      "enum": [
+        "job_posting",
+        "academic_profile",
+        "cv",
+        "unknown"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    },
+    "EducationRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "degree": {
+          "minLength": 1,
+          "title": "Degree",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "degree",
+        "required",
+        "evidence"
+      ],
+      "title": "EducationRequirement",
+      "type": "object"
+    },
+    "Language": {
+      "enum": [
+        "es",
+        "en",
+        "mixed",
+        "unknown"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "SeniorityLevel": {
+      "enum": [
+        "intern",
+        "junior",
+        "semi_senior",
+        "senior",
+        "lead",
+        "unknown"
+      ],
+      "title": "SeniorityLevel",
+      "type": "string"
+    },
+    "Skill": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "normalized_name": {
+          "minLength": 1,
+          "title": "Normalized Name",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/SkillCategory",
+          "default": "other"
+        },
+        "level": {
+          "$ref": "#/$defs/SkillLevel",
+          "default": "unknown"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "normalized_name",
+        "evidence",
+        "confidence"
+      ],
+      "title": "Skill",
+      "type": "object"
+    },
+    "SkillCategory": {
+      "enum": [
+        "technical",
+        "soft",
+        "tool",
+        "language",
+        "domain",
+        "methodology",
+        "certification",
+        "other"
+      ],
+      "title": "SkillCategory",
+      "type": "string"
+    },
+    "SkillLevel": {
+      "enum": [
+        "basic",
+        "intermediate",
+        "advanced",
+        "expert",
+        "unknown"
+      ],
+      "title": "SkillLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "document_type": {
+      "$ref": "#/$defs/DocumentType"
+    },
+    "language": {
+      "$ref": "#/$defs/Language"
+    },
+    "skills": {
+      "items": {
+        "$ref": "#/$defs/Skill"
+      },
+      "title": "Skills",
+      "type": "array"
+    },
+    "education_requirements": {
+      "items": {
+        "$ref": "#/$defs/EducationRequirement"
+      },
+      "title": "Education Requirements",
+      "type": "array"
+    },
+    "seniority": {
+      "$ref": "#/$defs/SeniorityLevel",
+      "default": "unknown"
+    },
+    "warnings": {
+      "items": {
+        "anyOf": [
+          {
+            "enum": [
+              "missing_dates",
+              "ambiguous_skill",
+              "low_information_input",
+              "ambiguous_education_requirement",
+              "mixed_language_input",
+              "truncated_input",
+              "possible_pii",
+              "schema_uncertain"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_type",
+    "language"
+  ],
+  "title": "ApoloExtraction",
+  "type": "object"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_name": "apolo_extractor_v0",
+  "created_at": "2026-07-05T19:27:01Z",
+  "generator": {
+    "script": "data/datasets/apolo_extractor_v0/build_dataset.py",
+    "seed": 3407
+  },
+  "source_summary": {
+    "synthetic": 68
+  },
+  "splits": {
+    "train": {
+      "count": 40,
+      "sha256": "80b93ab5f36677873d82e346989428d1432fc07b6b60113e0824de67b73b4327"
+    },
+    "val": {
+      "count": 10,
+      "sha256": "82a4c4d019e7b757b3998f4509dfb30a28718b16deed715d8a91555d360da833"
+    },
+    "test": {
+      "count": 18,
+      "sha256": "9b52caa5cc9604f789f69f9c8900bf73115d49eb27b010d3b186edcf9c06feac"
+    }
+  },
+  "total_examples": 68,
+  "language_distribution": {
+    "es": 17,
+    "en": 34,
+    "mixed": 17
+  },
+  "document_type_distribution": {
+    "cv": 20,
+    "academic_profile": 21,
+    "job_posting": 21,
+    "unknown": 6
+  },
+  "teacher_model": "n/a (v0 is fully synthetic + template-generated; no LLM teacher-labeling pass was needed since gold labels are constructed directly from the same data used to render the document text)",
+  "review_status": "self-consistent by construction; evidence-substring faithfulness verified programmatically for every example (see build_dataset.py:check_evidence_faithfulness)",
+  "notes": "All documents are synthetic and template-generated. No scraped or real personal data (e.g. LinkedIn) was used anywhere in this dataset."
+}
