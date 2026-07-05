@@ -1,0 +1,36 @@
+[project]
+name = "apolo-slm"
+version = "0.1.0"
+description = "Reproducible ML pipeline comparing Sentence Transformers and LoRA/QLoRA-tuned small language models for structured extraction."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2",
+    "pyyaml>=6",
+    "sentence-transformers>=3",
+    "rapidfuzz>=3",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+# CPU deployment/serving.
+serve = [
+    "llama-cpp-python>=0.2",
+    "httpx>=0.27",
+]
+# Colab-only training stack -- not needed for CPU eval/deployment.
+train = [
+    "unsloth",
+    "trl>=0.9",
+    "peft>=0.11",
+    "transformers>=4.42",
+    "accelerate>=0.31",
+    "bitsandbytes>=0.43",
+    "datasets>=2.19",
+]
+# Notebook validation / dev tooling.
+dev = [
+    "nbformat>=5.9",
+]
+
+[tool.setuptools]
+packages = ["apolo_slm"]

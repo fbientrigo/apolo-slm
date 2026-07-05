@@ -1,0 +1,33 @@
+{"query": "AWS", "canonical": "aws"}
+{"query": "Docker", "canonical": "docker"}
+{"query": "English", "canonical": "english"}
+{"query": "Excel", "canonical": "excel"}
+{"query": "Git", "canonical": "git"}
+{"query": "Java", "canonical": "java"}
+{"query": "JavaScript", "canonical": "javascript"}
+{"query": "Kafka", "canonical": "kafka"}
+{"query": "Kubernetes", "canonical": "kubernetes"}
+{"query": "Linux", "canonical": "linux"}
+{"query": "PMP", "canonical": "pmp certification"}
+{"query": "PostgreSQL", "canonical": "postgresql"}
+{"query": "PowerBI", "canonical": "power bi"}
+{"query": "Python", "canonical": "python"}
+{"query": "R", "canonical": "r"}
+{"query": "SQL", "canonical": "sql"}
+{"query": "Scrum", "canonical": "scrum"}
+{"query": "Spanish", "canonical": "spanish"}
+{"query": "communication", "canonical": "communication"}
+{"query": "data analysis", "canonical": "data analysis"}
+{"query": "gestion de proyectos", "canonical": "project management"}
+{"query": "machine learning", "canonical": "machine learning"}
+{"query": "teamwork", "canonical": "teamwork"}
+{"query": "K8s", "canonical": "kubernetes"}
+{"query": "Power BI", "canonical": "power bi"}
+{"query": "postgres", "canonical": "postgresql"}
+{"query": "JS", "canonical": "javascript"}
+{"query": "ML", "canonical": "machine learning"}
+{"query": "gestion de proyectos", "canonical": "project management"}
+{"query": "trabajo en equipo", "canonical": "teamwork"}
+{"query": "ingles", "canonical": "english"}
+{"query": "AWS Cloud", "canonical": "aws"}
+{"query": "control de versiones con git", "canonical": "git"}

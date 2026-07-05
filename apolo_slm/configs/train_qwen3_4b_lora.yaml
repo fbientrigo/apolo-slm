@@ -1,0 +1,68 @@
+# Baseline LoRA/QLoRA fine-tune config: Qwen3-4B on apolo_extractor_v0.
+#
+# Identical to train_qwen3_1p7b_lora.yaml in every FROZEN/experiment-relevant
+# parameter (see that file's header comment) -- the ONLY difference here is
+# the base model and the micro-batch/grad-accum split, which exists purely to
+# fit the larger model's memory footprint on a T4/A100 while keeping the same
+# effective batch size (8). This isolates model size (E1) as the sole
+# variable between the two baseline configs.
+
+experiment:
+  name: "qwen3_4b_lora_v0_baseline"
+  description: "Baseline LoRA fine-tune of Qwen3-4B for Apolo structured skill extraction (v0)."
+  tags: ["baseline", "4b", "qlora"]
+
+model:
+  base_model_name: "unsloth/Qwen3-4B-unsloth-bnb-4bit"   # verify exact Hub id at implementation time
+  max_seq_length: 2048
+  load_in_4bit: true
+  dtype: null
+  chat_template: "qwen3"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  bias: "none"
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  use_gradient_checkpointing: "unsloth"
+  use_rslora: false
+  random_state: 3407
+
+data:
+  train_path: "data/datasets/apolo_extractor_v0/train.jsonl"
+  val_path: "data/datasets/apolo_extractor_v0/val.jsonl"
+  test_path: "data/datasets/apolo_extractor_v0/test.jsonl"
+  schema_version: "0.1.0"
+  train_on_responses_only: true
+  instruction_part: "<|im_start|>user\n"
+  response_part: "<|im_start|>assistant\n"
+
+training:
+  output_dir: "outputs/qwen3_4b_lora_v0_baseline"
+  seed: 3407
+  num_train_epochs: 10
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8    # effective batch size = 8 (matches 1.7B config)
+  per_device_eval_batch_size: 1
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_steps: 5
+  weight_decay: 0.01
+  max_grad_norm: 0.3
+  optim: "adamw_8bit"
+  logging_steps: 1
+  eval_strategy: "steps"
+  eval_steps: 10
+  save_strategy: "steps"
+  save_steps: 10
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  report_to: "none"
+
+export:
+  save_adapter_dir: "outputs/qwen3_4b_lora_v0_baseline/adapter"
+  save_merged_16bit_dir: "outputs/qwen3_4b_lora_v0_baseline/merged_16bit"
+  gguf_output_dir: "outputs/qwen3_4b_lora_v0_baseline/gguf"
+  gguf_quantizations: ["q4_k_m", "q8_0"]
